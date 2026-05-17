@@ -1,10 +1,9 @@
-
 import java.util.Scanner;
 
 public class tugaspendakiansemeru {
 
     public static void main(String[] args) {
-        // Matriks Peta (6 Baris x 12 Kolom)
+        // Peta (6 Baris x 12 Kolom)
         String[][] peta = {
             {"P",   "X",  "X",  "X", "X", "X",  "X",    "X",    "X", "H", "H", "H"},
             {"H",   "X",  "H",  "H", "H", "X",  "X",    "P3",   "X", "H", "X", "H"},
@@ -16,7 +15,7 @@ public class tugaspendakiansemeru {
 // STANDARD INPUT
 Scanner input = new Scanner(System.in);
 
-// 1. Input Posisi Awal Start
+// Input Posisi Awal Start
 System.out.print("Masukkan Posisi Awal (P1/P2/P3/P4/P5/RK/TC) : ");
 String posAwal = input.next().toUpperCase();
 
@@ -24,7 +23,7 @@ String posAwal = input.next().toUpperCase();
 int baris = 5;
 int kolom = 11;
 
-// Logika penentuan koordinat berdasarkan nama Pos
+// Penentuan koordinat berdasarkan nama Pos
 switch (posAwal) {
     case "P1" : baris = 5; kolom = 11; break;
     case "P2" : baris = 4; kolom = 6; break;
@@ -76,6 +75,13 @@ for (int i = 0; i < jalur.length(); i++) {
             continue;
         }
     }
+
+    // Validasi posisi baris kolom "RK"
+    if (peta[baris][kolom].equals("RK")) {
+        System.out.println("Anda berada di Pos Ranu Kumbolo");
+        return;
+    } 
+
     // Validasi batas peta
     if(baris < 0 || baris >= 6 || kolom < 0 || kolom >= 11) {
         System.out.println("Jalur anda salah, anda keluar dari jalur peta pendakian tenaga ada sisa " + tenaga);
@@ -86,23 +92,23 @@ for (int i = 0; i < jalur.length(); i++) {
         System.out.println("Jalur anda salah, anda masuk ke jalur yang dilarang 'X' ");
         return;
     }
-    //Validasi Sampai Puncak
+    // Validasi Sampai Puncak
     if (peta[baris][kolom].equals("P")){
         sukses = true;
         break;
     }
-    //Validasi Habis Tenaga
+    
+    // Validasi Habis Tenaga
     if (tenaga <= 0 && i < jalur.length() - 1) {
-        System.out.println("Jalur anda benar, tapi tenaga anda tidak kuat, coba jalur lain atau sempatkan istirahat terlebih dahulu" + tenaga);
+        System.out.println("Jalur anda benar, tapi tenaga anda tidak kuat, coba jalur lain atau sempatkan istirahat terlebih dahulu");
+        return;
     }
-    // LLLLLUUULLDLLLLUUU = tanpa istirahat
-    // LLLLLUrUULrLDLLLrLUUU = pake istirahat
 }
  // Standard Output Hasil AKHIR
  if (sukses) {
     System.out.println("Selamat pendakian anda berhasil mencapai Puncak Mahameru, sisa tenaga anda " + tenaga);
  } else {
-    System.out.println("Jalur anda benar, tapi tenaga anda tidak akan kuat, coba jalur lain atau sempatkan istirahat terlebih dahulu" + tenaga);
+    System.out.println("Jalur anda benar, tapi tenaga anda tidak akan kuat, coba jalur lain atau sempatkan istirahat terlebih dahulu");
  }  
     }
 
